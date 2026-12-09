@@ -238,7 +238,7 @@ def footer(r):
         <li><a class="u" href="{TEL_H}">{esc(TEL)}</a></li>
         {''.join(f'<li><a class="u" href="mailto:{esc(m)}">{esc(m)}</a></li>' for m in MAILS)}
         <li>{esc(T('contact.region'))}</li>
-        <li><a class="u" href="{esc(T('contact.vr_url'))}" target="_blank" rel="noopener">Môj profil na Vaše reality</a></li>{soc}
+        {f'<li><a class="u" href="{esc(T('contact.vr_url'))}" target="_blank" rel="noopener">Môj profil na Diamond Reality</a></li>' if T('contact.vr_url') else ''}{soc}
       </ul></div>
       <div><h4>Podnikateľ</h4><ul class="legal">
         <li>{esc(T('legal.name'))}</li>
@@ -332,7 +332,7 @@ def contact_section(title=None, text=None, anchor='kontakt', show_head=True):
         {''.join(f'<a href="mailto:{esc(m)}" class="cb-line"><small>E-mail</small><span>{esc(m)}</span></a>' for m in MAILS)}
         <div class="cb-line"><small>Kedy</small><span class="cb-s">{esc(T('contact.hours'))}</span></div>
       </div>
-      <div class="agent-mini rv">{portrait('am-photo')}<div><b>{esc(NAME)}</b><small>{esc(T('contact.role'))} · Fürsten Reality<br>v spolupráci s VAŠE REALITY s.r.o.</small></div></div>
+      <div class="agent-mini rv">{portrait('am-photo')}<div><b>{esc(NAME)}</b><small>{esc(T('contact.role'))} · Fürsten Reality<br>v spolupráci s Diamond Reality</small></div></div>
     </div>
     <div class="contact-form rv" id="formular">{form('kontakt', fields, 'Odoslať správu', T('contactpage.thanks'))}</div>
   </div>
@@ -402,7 +402,7 @@ def build_home():
         <a href="@/predat.html" class="cta-card cta-card--dark"><span class="cta-k">01</span><b>{esc(T('home.cta_sell'))}</b><small>{esc(T('home.cta_sell_sub'))}</small><span class="cta-arr">{ARR}</span></a>
         <a href="@/hladam.html" class="cta-card"><span class="cta-k">02</span><b>{esc(T('home.cta_buy'))}</b><small>{esc(T('home.cta_buy_sub'))}</small><span class="cta-arr">{ARR}</span></a>
       </div>
-      <p class="hero-coop fade" style="--d:.75s"><span class="dot"></span>Fürsten Reality · v spolupráci s VAŠE REALITY s.r.o.</p>
+      <p class="hero-coop fade" style="--d:.75s"><span class="dot"></span>Fürsten Reality · v spolupráci s Diamond Reality</p>
     </div>
     <figure class="hero-fig fade" style="--d:.2s">
       <div class="arch"><img {img_attrs(hero_img, "(max-width: 760px) 92vw, 42vw")} alt="{esc(T('home.hero_caption'))}" fetchpriority="high"></div>
