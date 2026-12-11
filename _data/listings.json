@@ -1,6 +1,67 @@
 [
  {
   "id": "nova-nehnutelnost",
+  "slug": "zrekonstruovany-1-izbovy-byt-nova-dubnica",
+  "ref": "2905",
+  "title": " Zrekonštruovaný 1-izbový byt – Nová Dubnica",
+  "short": " Zrekonštruovaný 1-izbový byt – Nová Dubnica",
+  "kind": "predaj",
+  "type": "Byt",
+  "status": "aktualne",
+  "locality": "Nová Dubnica",
+  "address": "Sady Cyrila a Metoda",
+  "price": "79000",
+  "price_note": "",
+  "price_includes": "Právny servis",
+  "params": {
+   "rooms": "1",
+   "area_usable": "30",
+   "floor": "2",
+   "condition": "Po rekonštrukcii, kompletne zariadený",
+   "building": "Tehla",
+   "heating": "Centrálne",
+   "parking": "vonkajšie parkovacie miesta",
+   "costs": "130",
+   "ownership": "Osobné",
+   "available": "ihneď",
+   "extras": "pivnica"
+  },
+  "facts": [],
+  "lead": "Vlastné bývanie do 80 000 € | Zrekonštruovaný 1-izbový byt – Nová Dubnica",
+  "body": "<p>Útulný bytík, s  veľkými  možnosťami. Bývajte vo vlastnom alebo investujte!</p><p>Fürsten reality vám exkluzívne predstavuje na predaj útulný, zrekonštruovaný 1-izbový byt s výmerou 30 m², situovaný v príjemnej lokalite Sady Cyrila a Metoda v Novej Dubnici.</p><p>Byt sa predáva zariadený a je okamžite k dispozícii. Predstavuje ideálnu príležitosť pre jednotlivcov, mladé páry, ale aj investorov, ktorí hľadajú nehnuteľnosť vhodnú na okamžitý prenájom.</p><p>DISPOZÍCIA A VYBAVENIE:</p><p>- Vstupná chodba so vstavanými skriňami a dostatkom úložného priestoru</p><p>- Samostatná kuchyňa s oknom</p><p>- Príjemná, samostatná obytná izba</p><p>- Zrekonštruovaná kúpeľňa so sprchovým kútom a WC</p><p>- Priestranná latková pivnica</p><p>Byt je orientovaný smerom k Panorexu a nachádza sa v centre mesta Nová Dubnica.</p><p>HLAVNÉ BENEFITY NEHNUTEĽNOSTI:</p><p>- Zrekonštruovaný a zariadený byt</p><p>- Nízke mesačné náklady – 130 €</p><p>- Praktická dispozícia so samostatnou kuchyňou</p><p>- Okamžite voľný</p><p>- Výborná príležitosť na vlastné bývanie aj investíciu</p><p>- Cena pod hranicou 80 000 €</p><p>CENA: 79 000 €</p><p>Prečo platiť nájom, keď môžete bývať vo vlastnom? Alebo nechajte svoje peniaze pracovať a vytvorte si pravidelný príjem z prenájmu.</p><p>Tento byt je pripravený na svojho nového majiteľa. Možno ním budete práve vy.</p><p>Neváhajte ma kontaktovať a dohodnite si osobnú obhliadku. Rada vám túto nehnuteľnosť predstavím.</p><p>Mária Fürsten- \tFurstenReality   0904 808 521 </p><p>Certifikovaná realitná maklérka</p><p></p>",
+  "photos": [
+   "img/uploads/2026-12/whatsapp-image-2026-12-11-at-14-39-53-3-nalida.webp",
+   "img/uploads/2026-12/whatsapp-image-2026-12-11-at-14-39-52-1-v71xct.webp",
+   "img/uploads/2026-12/whatsapp-image-2026-12-11-at-14-39-52-2-3xvm59.webp",
+   "img/uploads/2026-12/whatsapp-image-2026-12-11-at-14-39-52-4-ei67cn.webp",
+   "img/uploads/2026-12/whatsapp-image-2026-12-11-at-14-39-51-ewq7et.webp",
+   "img/uploads/2026-12/whatsapp-image-2026-12-11-at-14-39-52-ypmfr1.webp",
+   "img/uploads/2026-12/whatsapp-image-2026-12-11-at-14-39-52-3-z8zza1.webp",
+   "img/uploads/2026-12/whatsapp-image-2026-12-11-at-14-39-53-4-ujhkyv.webp",
+   "img/uploads/2026-12/whatsapp-image-2026-12-11-at-14-39-53-2-px08ea.webp",
+   "img/uploads/2026-12/whatsapp-image-2026-12-11-at-14-39-53-1-x1n95r.webp",
+   "img/uploads/2026-12/whatsapp-image-2026-12-11-at-14-39-53-78ujfo.webp",
+   "img/uploads/2026-12/whatsapp-image-2026-12-10-at-11-43-26-1-1dtrta.webp"
+  ],
+  "plans": [
+   "img/uploads/2026-12/whatsapp-image-2026-12-11-at-14-39-53-4-k9sj86.webp"
+  ],
+  "viz": [
+   "img/uploads/2026-12/whatsapp-image-2026-12-11-at-14-45-40-p96kf1.webp",
+   "img/uploads/2026-12/whatsapp-image-2026-12-11-at-14-42-26-sbb0s0.webp"
+  ],
+  "viz_note": "",
+  "video": "",
+  "tour": "",
+  "geo": [],
+  "source": "",
+  "home": true,
+  "hidden": false,
+  "seo_desc": "",
+  "updated": "2026-12-11T14:03:04.940Z"
+ },
+ {
+  "id": "nova-nehnutelnost",
   "slug": "2-kk-rodinny-dom-v-obci-brodek-u-prerova",
   "ref": "3250",
   "title": "2+KK rodinný dom v obci Brodek u Přerova",
