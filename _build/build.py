@@ -439,6 +439,14 @@ def build_home():
       <div class="prose rv">{paras(T('about.text'))}</div>
       <p class="sig rv">{esc(T('about.signature'))}</p>
       <div class="facts">{facts}</div>
+      <div class="creds rv">
+        <p class="creds-h">Odborné vzdelanie a kvalifikácia</p>
+        <ul class="creds-list">
+          <li><img src="@/img/site/kurzy/lrm.webp" width="332" height="360" alt="LRM – Licencovaný realitný maklér" loading="lazy"><span>Licencovaný realitný maklér</span></li>
+          <li><img src="@/img/site/kurzy/sra.webp" width="366" height="360" alt="Slovenská realitná akadémia" loading="lazy"><span>Slovenská realitná akadémia</span></li>
+          <li><img src="@/img/site/kurzy/rusr.webp" width="353" height="360" alt="Realitná únia Slovenskej republiky" loading="lazy"><span>Realitná únia Slovenskej republiky</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>

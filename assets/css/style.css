@@ -223,6 +223,13 @@ h1.split .ln > span { animation: lineUp 1.15s var(--ease) forwards; animation-de
 .sig { font-family: var(--serif); font-style: italic; font-size: 1.7rem; color: var(--gold); margin-top: clamp(2rem, 3vw, 2.6rem); font-weight: var(--fw-d); }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.4rem 2rem; margin-top: clamp(2.4rem, 4vw, 3.4rem); }
 .facts:empty { display: none; }
+.creds { margin-top: clamp(2.4rem, 4vw, 3.4rem); border-top: 1px solid rgba(243, 238, 226, .18); padding-top: 1.4rem; }
+.creds-h { font-size: var(--fs-label); font-weight: var(--fw-m); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 0 0 1.4rem; }
+.creds-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; align-items: start; }
+.creds-list li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .85rem; }
+.creds-list img { height: clamp(84px, 9vw, 112px); width: auto; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .25)); }
+.creds-list span { font-size: .82rem; line-height: 1.4; color: #D4DDD7; max-width: 15ch; }
+@media (max-width: 760px) { .creds-list { gap: 1rem; } .creds-list img { height: 76px; } .creds-list span { font-size: .74rem; } }
 .fact { border-top: 1px solid rgba(243, 238, 226, .18); padding-top: 1.1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; }
 .fact small { font-size: var(--fs-label); font-weight: var(--fw-m); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
 .fact span { font-size: .95rem; color: #D4DDD7; line-height: 1.5; }
