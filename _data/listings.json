@@ -475,10 +475,10 @@
   "slug": "dom-so-zahradou-prejta",
   "ref": "2964",
   "title": "Dom s potenciálom a veľkou záhradou, Prejta",
-  "short": "Dom s veľkou záhradou  Dubnica nad Váhom Prejta-Rezervované",
+  "short": "Dom s veľkou záhradou  Dubnica nad Váhom Prejta-Predané",
   "kind": "predaj",
   "type": "Rodinný dom",
-  "status": "rezervovane",
+  "status": "predane",
   "locality": "Dubnica nad Váhom – Prejta",
   "address": "Družstevná ulica, Dubnica nad Váhom – Prejta",
   "price": "175 000 €",
@@ -539,7 +539,7 @@
   "home": true,
   "hidden": false,
   "seo_desc": "",
-  "updated": "2026-10-19T11:31:40.195Z"
+  "updated": "2026-12-14T14:59:27.999Z"
  },
  {
   "id": "dom-po-rekonstrukcii-cervenik",
