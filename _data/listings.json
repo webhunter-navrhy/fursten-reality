@@ -126,7 +126,7 @@
   "short": "2+KK rodinný dom v obci Brodek u Přerova",
   "kind": "predaj",
   "type": "Rodinný dom",
-  "status": "aktualne",
+  "status": "rezervovane",
   "locality": " Brodek u Přerova",
   "address": "Vrchlického",
   "price": "122500",
@@ -186,7 +186,7 @@
   "home": true,
   "hidden": false,
   "seo_desc": "",
-  "updated": "2026-11-25T10:00:54.185Z"
+  "updated": "2026-12-21T13:52:53.490Z"
  },
  {
   "id": "nova-nehnutelnost",
