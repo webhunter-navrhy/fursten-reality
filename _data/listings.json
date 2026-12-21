@@ -66,7 +66,7 @@
   "short": " Zrekonštruovaný 1-izbový byt – Nová Dubnica",
   "kind": "predaj",
   "type": "Byt",
-  "status": "aktualne",
+  "status": "rezervovane",
   "locality": "Nová Dubnica",
   "address": "Sady Cyrila a Metoda",
   "price": "79000",
@@ -116,7 +116,7 @@
   "home": true,
   "hidden": false,
   "seo_desc": "",
-  "updated": "2026-12-11T14:31:33.626Z"
+  "updated": "2026-12-21T12:50:44.651Z"
  },
  {
   "id": "nova-nehnutelnost",
