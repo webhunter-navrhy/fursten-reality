@@ -157,7 +157,20 @@ async function loadAll() {
   Object.keys(FILES).forEach((k, i) => { S.D[k] = files[i]; });
   if (Array.isArray(S.D.site) || !S.D.site) S.D.site = {};
   for (const p of S.schema) for (const sec of p.sections) for (const f of sec.fields) if (!(f.key in S.D.site)) S.D.site[f.key] = clone(f.default);
+  fixIds();
   snapshot();
+}
+// kazda nehnutelnost musi mat vlastne id, inak sa otvori ina s rovnakym id
+function fixIds() {
+  const seen = new Set();
+  for (const x of S.D.listings) {
+    if (!x.id || seen.has(x.id) || /^nova-nehnutelnost/.test(x.id)) {
+      const base = x.slug || 'nehnutelnost'; let id = base, k = 2;
+      while (seen.has(id) || S.D.listings.some((y) => y !== x && y.id === id)) id = `${base}-${k++}`;
+      x.id = id;
+    }
+    seen.add(x.id);
+  }
 }
 function snapshot(keys = Object.keys(FILES)) { keys.forEach((k) => { S.snap[k] = JSON.stringify(S.D[k]); }); }
 const dirtyKeys = () => Object.keys(FILES).filter((k) => JSON.stringify(S.D[k]) !== S.snap[k]);
@@ -590,13 +603,19 @@ function viewListings() {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.home) { const x = L[+b.dataset.home]; x.home = !x.home; changed(); draw(); }
     if (b.dataset.hide) { const x = L[+b.dataset.hide]; x.hidden = !x.hidden; changed(); draw(); toast(x.hidden ? 'Nehnuteľnosť bude skrytá' : 'Nehnuteľnosť bude viditeľná', 'Prejaví sa po uložení.'); }
-    if (b.dataset.dup) { const x = clone(L[+b.dataset.dup]); x.title += ' (kópia)'; x.slug = uniqueSlug(slugify(x.slug + '-kopia')); x.id = x.slug; x.ref = ''; x.updated = new Date().toISOString(); L.splice(+b.dataset.dup + 1, 0, x); changed(); draw(); toast('Nehnuteľnosť zduplikovaná'); }
+    if (b.dataset.dup) { const x = clone(L[+b.dataset.dup]); x.title += ' (kópia)'; x.slug = uniqueSlug(slugify(x.slug + '-kopia')); x.id = uniqueId(x.slug); x.ref = ''; x.updated = new Date().toISOString(); L.splice(+b.dataset.dup + 1, 0, x); changed(); draw(); toast('Nehnuteľnosť zduplikovaná'); }
     if (b.dataset.del) { const x = L[+b.dataset.del]; if (await confirmDlg('Zmazať nehnuteľnosť?', `„${esc(x.short || x.title)}“ zmizne z webu aj s vlastnou stránkou. Ak ju len nechcete ukazovať, použite radšej skrytie (ikona oka) alebo stav Predané.`)) { L.splice(+b.dataset.del, 1); changed(); draw(); toast('Nehnuteľnosť zmazaná', 'Prejaví sa po uložení.'); } }
   });
 }
 function uniqueSlug(base, self = null) {
   base = base || 'nehnutelnost'; let s = base, k = 2;
   while (S.D.listings.some((x) => x.slug === s && x !== self)) s = `${base}-${k++}`;
+  return s;
+}
+
+function uniqueId(base) {
+  let s = base, k = 2;
+  while (S.D.listings.some((x) => x.id === s)) s = `${base}-${k++}`;
   return s;
 }
 
@@ -607,7 +626,7 @@ function viewListing(id) {
     const x = { id: '', slug: '', ref: '', title: '', short: '', kind: 'predaj', type: 'Byt', status: 'aktualne', locality: '', address: '',
       price: '', price_note: '', price_includes: '', params: {}, facts: [], lead: '', body: '', photos: [], plans: [], viz: [], viz_note: '',
       video: '', tour: '', geo: [], source: '', home: true, hidden: false, seo_desc: '', updated: new Date().toISOString() };
-    x.slug = x.id = uniqueSlug('nova-nehnutelnost'); x._new = true;
+    x.slug = uniqueSlug('nova-nehnutelnost'); x.id = uniqueId('nova-nehnutelnost'); x._new = true;
     L.unshift(x); FRESH.add(x); changed();
     history.replaceState(null, '', '#/nehnutelnost/' + x.id);
     return viewListing(x.id);
@@ -723,7 +742,7 @@ function viewListing(id) {
   bindIP(root);
   preview();
   $('[data-save2]').addEventListener('click', saveAll); $('[data-save3]', root).addEventListener('click', saveAll);
-  $('[data-dup]', root).addEventListener('click', () => { const c = clone(x); c.title = (c.title || '') + ' (kópia)'; c.slug = c.id = uniqueSlug(slugify(x.slug + '-kopia')); c.ref = ''; c.updated = new Date().toISOString(); L.splice(L.indexOf(x) + 1, 0, c); changed(); toast('Vytvorená kópia', 'Upravujete teraz kópiu.'); location.hash = '#/nehnutelnost/' + c.id; });
+  $('[data-dup]', root).addEventListener('click', () => { const c = clone(x); c.title = (c.title || '') + ' (kópia)'; c.slug = uniqueSlug(slugify(x.slug + '-kopia')); c.id = uniqueId(c.slug); c.ref = ''; c.updated = new Date().toISOString(); L.splice(L.indexOf(x) + 1, 0, c); changed(); toast('Vytvorená kópia', 'Upravujete teraz kópiu.'); location.hash = '#/nehnutelnost/' + c.id; });
   $('[data-del]', root).addEventListener('click', async () => { if (await confirmDlg('Zmazať nehnuteľnosť?', `„${esc(x.short || x.title || 'Nová nehnuteľnosť')}“ zmizne z webu. Ak ju len nechcete ukazovať, použite radšej „Skryť z webu“ alebo stav Predané.`)) { L.splice(L.indexOf(x), 1); changed(); location.hash = '#/nehnutelnosti'; toast('Nehnuteľnosť zmazaná', 'Prejaví sa po uložení.'); } });
   if (isNew) setTimeout(() => $('#l-title')?.focus(), 60);
 }
